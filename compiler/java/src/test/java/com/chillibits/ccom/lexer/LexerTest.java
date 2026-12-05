@@ -235,6 +235,15 @@ public class LexerTest {
     }
 
     @Test
+    @DisplayName("Test Token IDENTIFIER with underscores")
+    public void testTokenIdentifierWithUnderscores() throws MaxLookAheadException, InvalidCommentsIdentifierException, UnexpectedCharException, UnknownCharException, IOException, UnexpectedTokenException {
+        testForEveryLanguage("IdentifierUnderscore", (lexer, language) -> {
+            int posCol = checkCommentStart(lexer, language);
+            checkExpectToken(lexer, new Token(TokenType.IDENTIFIER, "_test_Identifier_1_", 1, posCol));
+        });
+    }
+
+    @Test
     @DisplayName("Test Token IDENTIFIER")
     public void testTokenIdentifier() throws MaxLookAheadException, InvalidCommentsIdentifierException, UnexpectedCharException, UnknownCharException, IOException, UnexpectedTokenException {
         testForEveryLanguage("Identifier", (lexer, language) -> {
