@@ -5,8 +5,6 @@ on:
   push:
     paths:
       - cli/**
-  pull_request:
-    branches: [ main, release/**, feature/** ]
 
 jobs:
   build:
