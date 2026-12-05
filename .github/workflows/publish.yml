@@ -14,12 +14,7 @@ jobs:
       matrix:
         arch_name:
           - linux-arm64
-          - linux-armv5
-          - linux-armv6
-          - linux-armv7
-          - linux-x86
           - linux-x64
-          - windows-static-x86
           - windows-static-x64
     steps:
       - name: Checkout
@@ -109,9 +104,7 @@ jobs:
       - name: Rename compiler binaries & allow execution
         working-directory: bin
         run: |
-          mv ccomc-linux-x86 ccomc-linux-386
           mv ccomc-linux-x64 ccomc-linux-amd64
-          mv ccomc-windows-static-x86 ccomc-windows-386
           mv ccomc-windows-static-x64 ccomc-windows-amd64
           chmod -R +x ./
 
@@ -137,11 +130,7 @@ jobs:
       matrix:
         arch:
           - amd64
-          - 386
           - arm64
-          - armv5
-          - armv6
-          - armv7
     steps:
       - name: Get version name
         id: get_version
@@ -197,10 +186,6 @@ jobs:
           - {
               arch: amd64,
               label: x64
-            }
-          - {
-              arch: 386,
-              label: x86
             }
     steps:
       - name: Checkout
