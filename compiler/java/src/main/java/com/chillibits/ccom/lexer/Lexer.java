@@ -577,7 +577,7 @@ public class Lexer {
     }
 
     /**
-     * Consumes an identifier (e.g. "myIdentifier") or a keyword (e.g. "if", "has", "true" etc.).
+     * Consumes an identifier (e.g. "myIdentifier") or a keyword (e.g. "if", "has", "contains", "true" etc.).
      *
      * @return a Token representing the identifier (and its name stored as value in the Token) or a keyword.
      */
@@ -593,6 +593,7 @@ public class Lexer {
         String identifier = value.toString();
         if (identifier.equals("if")) return constructToken(TokenType.IF);
         if (identifier.equals("has")) return constructToken(TokenType.HAS);
+        if (identifier.equals("contains")) return constructToken(TokenType.CONTAINS);
         if (identifier.equals("not")) return constructToken(TokenType.NOT);
         if (identifier.equals("true")) return constructToken(TokenType.TRUE);
         if (identifier.equals("false")) return constructToken(TokenType.FALSE);
