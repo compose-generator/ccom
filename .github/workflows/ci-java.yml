@@ -3,13 +3,6 @@ name: Java CI
 
 on:
   push:
-    paths:
-      - compiler/java/**
-  pull_request:
-    branches:
-      - main
-      - release/**
-      - feature/**
 
 jobs:
   build:
