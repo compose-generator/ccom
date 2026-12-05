@@ -47,7 +47,7 @@ jobs:
 
       - name: Install GoSec
         shell: bash
-        run: curl -sfL https://raw.githubusercontent.com/securego/gosec/v2.20.0/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.20.0
+        run: curl -sfL https://raw.githubusercontent.com/securego/gosec/v2.30.0/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.30.0
 
       - name: Run security scan
         working-directory: cli
