@@ -4,7 +4,7 @@ title: Build or install from source
 
 ### Setup
 Before being able to compile the source code, you first have to download it from GitHub and install Golang (if you don't have it already).
-Depending on which compiler executable you want to use, you also have to either install Java JDK15 or a common C++ compiler and CMake.
+Depending on which compiler executable you want to use, you also have to either install Java JDK 17 or newer or a common C++ compiler and CMake.
 
 #### Clone source from GitHub
 ```sh
