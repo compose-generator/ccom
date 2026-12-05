@@ -299,7 +299,7 @@ public class Lexer {
                 return consumeIndex();
         }
 
-        if (Character.isAlphabetic(nextChar)) return consumeIdentifierOrKeyword();
+        if (Character.isAlphabetic(nextChar) || nextChar == '_') return consumeIdentifierOrKeyword();
         if (Character.isDigit(nextChar)) return consumeNumber();
 
         throw new UnknownCharException(nextChar, reader.toPosString());
@@ -584,7 +584,7 @@ public class Lexer {
     private Token consumeIdentifierOrKeyword() {
         StringBuilder value = new StringBuilder(String.valueOf(reader.lookAhead()));
         reader.advance();
-        while (Character.isLetterOrDigit(reader.lookAhead())) { // [a-zA-Z0-9]*
+        while (Character.isLetterOrDigit(reader.lookAhead()) || reader.lookAhead() == '_') { // [a-zA-Z0-9_]*
             value.append(reader.lookAhead());
             reader.advance();
         }
