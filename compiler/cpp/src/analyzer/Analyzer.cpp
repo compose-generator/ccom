@@ -73,6 +73,9 @@ void Analyzer::checkDataTypeCompatibilityStmtList(ASTStmtListNode *stmtLst) {
     if (stmt->type == ASTCompStmtNode::COMP_STMT_EXPR) {
       auto *compStmt = static_cast<ASTCompStmtNode *>(stmt.get());
       checkDataTypeCompatibilityCompStmt(compStmt);
+    } else if (stmt->type == ASTStmtNode::CONTAINS_STMT_EXPR) {
+      auto *containsStmt = static_cast<ASTContainsStmtNode *>(stmt.get());
+      checkDataTypeCompatibilityContainsStmt(containsStmt);
     }
   }
 }
@@ -82,9 +85,29 @@ void Analyzer::checkDataTypeCompatibilityCompStmt(ASTCompStmtNode *compStmt) {
   if (!jsonParser.jsonKeyExists(compStmt->key))
     return;
   // Check if 'value' has the same type as the JSON key value
-  auto jsonKeyValue = jsonParser.getJSONValueFromKey(compStmt->key);
+  checkValueType(jsonParser.getJSONValueFromKey(compStmt->key), compStmt->value.get());
+}
 
-  switch (compStmt->value->type) {
+void Analyzer::checkDataTypeCompatibilityContainsStmt(ASTContainsStmtNode *containsStmt) {
+  // Abort check successfully when the list key does not exist. The interpreter evaluates this case
+  if (!jsonParser.jsonKeyExists(containsStmt->listKey))
+    return;
+  json listValue = jsonParser.getJSONValueFromKey(containsStmt->listKey);
+  // Check every element of the list (or the object itself) that has the value key
+  auto checkElement = [&](const json &element) {
+    if (JSONParser::jsonKeyExists(element, containsStmt->valueKey))
+      checkValueType(JSONParser::getJSONValueFromKey(element, containsStmt->valueKey), containsStmt->value.get());
+  };
+  if (listValue.is_array()) {
+    for (const json &element : listValue)
+      checkElement(element);
+  } else if (listValue.is_object()) {
+    checkElement(listValue);
+  }
+}
+
+void Analyzer::checkValueType(const json &jsonKeyValue, ASTValueExprNode *value) {
+  switch (value->type) {
   case ASTValueExprNode::STRING_EXPR:
     if (!jsonKeyValue.is_string())
       throw IncompatibleTypesException(jsonKeyValue.dump(), "a string");

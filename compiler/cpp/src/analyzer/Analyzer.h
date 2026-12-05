@@ -36,6 +36,8 @@ private:
   void checkDataTypeCompatibilityContent(ASTContentExprNode *);
   void checkDataTypeCompatibilityStmtList(ASTStmtListNode *);
   void checkDataTypeCompatibilityCompStmt(ASTCompStmtNode *);
+  void checkDataTypeCompatibilityContainsStmt(ASTContainsStmtNode *);
+  static void checkValueType(const json &, ASTValueExprNode *);
 
   // Members
   Parser parser;
