@@ -3,8 +3,6 @@ name: Java CI
 
 on:
   push:
-    paths:
-      - compiler/java/**
 
 jobs:
   build:

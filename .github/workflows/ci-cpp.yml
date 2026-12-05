@@ -3,8 +3,6 @@ name: C++ CI
 
 on:
   push:
-    paths:
-      - compiler/cpp/**
 
 jobs:
   build:
