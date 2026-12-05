@@ -34,8 +34,8 @@ jobs:
         run: |
           mkdir -p ./compiler/cpp/lib/json
           cd ./compiler/cpp/lib
-          git clone --depth 1 --branch release-1.12.1 https://github.com/google/googletest.git
-          curl -sSL https://github.com/nlohmann/json/releases/download/v3.11.2/json.hpp --output json/json.hpp
+          git clone --depth 1 --branch v1.18.0 https://github.com/google/googletest.git
+          curl -sSL https://github.com/nlohmann/json/releases/download/v3.12.0/json.hpp --output json/json.hpp
 
       - name: Configure
         run: ./dockcross cmake -Bbin -H./compiler/cpp -GNinja
