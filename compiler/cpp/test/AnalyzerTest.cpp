@@ -31,6 +31,9 @@ const AnalyzerParams ANALYZER_TEST_PARAMETERS[] = {
     {"conditional-section-error-string-boolean", // Expects string, but data has boolean
      false, "Incompatible data types: 'true' is not a string"},
     {"single-statement-valid", true, ""},
+    {"contains-valid", false, ""},
+    {"contains-error-int-string", // Expects int, but list element has string
+     false, "Incompatible data types: '\"x\"' is not an integer"},
     {"conditional-section-error-int-string", // Expects int, but data has string
      true, "Incompatible data types: '\"Test string\"' is not an integer"},
     {"conditional-section-error-int-boolean", // Expects int, but data has boolean
