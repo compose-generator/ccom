@@ -4,6 +4,7 @@ name: Check Copyright
 on:
   push:
     branches:
+      - main
       - release/**
     paths:
       - cli/**
