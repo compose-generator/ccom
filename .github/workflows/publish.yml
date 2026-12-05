@@ -8,22 +8,36 @@ on:
 
 jobs:
   build-compiler:
-    name: Build compiler binaries
-    runs-on: ubuntu-latest
+    name: Build compiler binaries (${{ matrix.config.name }})
+    runs-on: ${{ matrix.config.runner }}
     strategy:
+      fail-fast: false
       matrix:
-        arch_name:
-          - linux-arm64
-          - linux-x64
-          - windows-static-x64
+        config:
+          - {
+              name: linux-amd64,
+              runner: ubuntu-latest,
+              exe: ccomc,
+              cmake_args: "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc"
+            }
+          - {
+              name: linux-arm64,
+              runner: ubuntu-24.04-arm,
+              exe: ccomc,
+              cmake_args: "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc"
+            }
+          - {
+              name: windows-amd64,
+              runner: windows-latest,
+              exe: ccomc.exe,
+              cmake_args: "-DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_EXE_LINKER_FLAGS=-static"
+            }
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Prepare builder
-        run: |
-          docker run --rm dockcross/${{ matrix.arch_name }} > ./dockcross
-          chmod +x dockcross
-          mkdir bin
 
       - name: Download Libs
         run: |
@@ -33,30 +47,22 @@ jobs:
           curl -sSL https://github.com/nlohmann/json/releases/download/v3.12.0/json.hpp --output json/json.hpp
 
       - name: Configure
-        run: ./dockcross cmake -Bbin -H./compiler/cpp -GNinja
+        run: cmake -Bbin -S./compiler/cpp -GNinja -DCMAKE_BUILD_TYPE=Release ${{ matrix.config.cmake_args }}
 
       - name: Compile
-        run: ./dockcross ninja -Cbin
+        run: cmake --build bin
 
-      - name: Process build output - Linux
-        if: ${{ startsWith(matrix.arch_name, 'linux') }}
+      - name: Process build output
         working-directory: bin
         run: |
-          mv ./src/ccomc ccomc
-          chmod +x ccomc
-
-      - name: Process build output - Windows
-        if: ${{ startsWith(matrix.arch_name, 'windows') }}
-        working-directory: bin
-        run: |
-          mv ./src/ccomc.exe ccomc.exe
-          chmod +x ccomc.exe
+          mv ./src/${{ matrix.config.exe }} ${{ matrix.config.exe }}
+          chmod +x ${{ matrix.config.exe }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ccomc-${{ matrix.arch_name }}
-          path: ./bin/ccomc**
+          name: ccomc-${{ matrix.config.name }}
+          path: ./bin/${{ matrix.config.exe }}
 
   build-cli:
     name: Build CLI binaries
@@ -101,12 +107,9 @@ jobs:
         with:
           path: bin
 
-      - name: Rename compiler binaries & allow execution
+      - name: Allow execution of compiler binaries
         working-directory: bin
-        run: |
-          mv ccomc-linux-x64 ccomc-linux-amd64
-          mv ccomc-windows-static-x64 ccomc-windows-amd64
-          chmod -R +x ./
+        run: chmod -R +x ./
 
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v7
