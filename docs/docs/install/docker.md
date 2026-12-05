@@ -8,27 +8,15 @@ You don't have to pull the image first. You also can skip this step.
     ```sh
     docker pull chillibits/ccom
     ```
-=== "GitHub Container Registry"
-    ```sh
-    docker pull ghcr.io/chillibits/ccom
-    ```
 
 ### Use
 === "Linux - Docker Hub"
     ```sh
     docker run --rm -it -v $(pwd):/ccom/out chillibits/ccom
     ```
-=== "Linux - GHCR"
-    ```sh
-    docker run --rm -it -v $(pwd):/ccom/out ghcr.io/chillibits/ccom
-    ```
 === "Windows - Docker Hub"
     ```sh
     docker run --rm -it -v ${pwd}:/ccom/out chillibits/ccom
-    ```
-=== "Windows - GHCR"
-    ```sh
-    docker run --rm -it -v ${pwd}:/ccom/out ghcr.io/chillibits/ccom
     ```
 
 ### Customize
