@@ -15,6 +15,7 @@ public enum TokenType {
     // Keywords
     IF,
     HAS,
+    CONTAINS,
     NOT,
 
     // Boolean values

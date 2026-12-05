@@ -136,6 +136,15 @@ public class LexerTest {
     }
 
     @Test
+    @DisplayName("Test Token CONTAINS")
+    public void testTokenContains() throws MaxLookAheadException, InvalidCommentsIdentifierException, UnexpectedCharException, UnknownCharException, IOException, UnexpectedTokenException {
+        testForEveryLanguage("Contains", (lexer, language) -> {
+            int posCol = checkCommentStart(lexer, language);
+            checkExpectToken(lexer, new Token(TokenType.CONTAINS, 1, posCol));
+        });
+    }
+
+    @Test
     @DisplayName("Test Token NOT")
     public void testTokenNot() throws MaxLookAheadException, InvalidCommentsIdentifierException, UnexpectedCharException, UnknownCharException, IOException, UnexpectedTokenException {
         testForEveryLanguage("Not", (lexer, language) -> {
