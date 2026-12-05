@@ -10,6 +10,7 @@ on:
 
 jobs:
   build:
+    name: Go CI (${{ matrix.os }})
     strategy:
       matrix:
         go-version:
