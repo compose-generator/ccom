@@ -79,11 +79,11 @@ jobs:
         with:
           languages: java
 
-      - name: Set up JDK 15
+      - name: Set up JDK 27
         uses: actions/setup-java@v4
         with:
-          java-version: 15
-          distribution: adopt
+          java-version: 27
+          distribution: temurin
 
       - name: Run the Maven verify phase
         working-directory: compiler/java
