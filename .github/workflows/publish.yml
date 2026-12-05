@@ -18,19 +18,20 @@ jobs:
               name: linux-amd64,
               runner: ubuntu-latest,
               exe: ccomc,
-              cmake_args: "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc"
+              linker_flags: "-static-libstdc++ -static-libgcc"
             }
           - {
               name: linux-arm64,
               runner: ubuntu-24.04-arm,
               exe: ccomc,
-              cmake_args: "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc"
+              linker_flags: "-static-libstdc++ -static-libgcc"
             }
           - {
               name: windows-amd64,
               runner: windows-latest,
               exe: ccomc.exe,
-              cmake_args: "-DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_EXE_LINKER_FLAGS=-static"
+              cmake_args: "-DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++",
+              linker_flags: "-static"
             }
     defaults:
       run:
@@ -47,7 +48,7 @@ jobs:
           curl -sSL https://github.com/nlohmann/json/releases/download/v3.12.0/json.hpp --output json/json.hpp
 
       - name: Configure
-        run: cmake -Bbin -S./compiler/cpp -GNinja -DCMAKE_BUILD_TYPE=Release ${{ matrix.config.cmake_args }}
+        run: cmake -Bbin -S./compiler/cpp -GNinja -DCMAKE_BUILD_TYPE=Release ${{ matrix.config.cmake_args }} "-DCMAKE_EXE_LINKER_FLAGS=${{ matrix.config.linker_flags }}"
 
       - name: Compile
         run: cmake --build bin
