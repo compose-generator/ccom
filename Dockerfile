@@ -1,4 +1,4 @@
-FROM alpine:3.21.0
+FROM alpine:3.25.0
 WORKDIR /ccom/out
 
 # Set env variables
